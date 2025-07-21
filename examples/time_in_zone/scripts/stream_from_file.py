@@ -6,6 +6,7 @@ from glob import glob
 from threading import Thread
 
 import yaml
+from security import safe_command
 
 SERVER_CONFIG = {"protocols": ["tcp"], "paths": {"all": {"source": "publisher"}}}
 BASE_STREAM_URL = "rtsp://localhost:8554/live"
@@ -77,7 +78,7 @@ def run_command_in_thread(command: list) -> Thread:
 
 
 def run_command(command: list) -> int:
-    process = subprocess.run(command)
+    process = safe_command.run(subprocess.run, command)
     return process.returncode
 
 
