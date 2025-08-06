@@ -4,11 +4,10 @@ import os
 from hashlib import new as hash_new
 from pathlib import Path
 from shutil import copyfileobj
-
-from requests import get
 from tqdm.auto import tqdm
 
 from supervision.assets.list import VIDEO_ASSETS, VideoAssets
+from security import safe_requests
 
 
 def is_md5_hash_matching(filename: str, original_md5_hash: str) -> bool:
@@ -57,7 +56,7 @@ def download_assets(asset_name: VideoAssets | str) -> str:
 
     if not Path(filename).exists() and filename in VIDEO_ASSETS:
         print(f"Downloading {filename} assets \n")
-        response = get(VIDEO_ASSETS[filename][0], stream=True, allow_redirects=True)
+        response = safe_requests.get(VIDEO_ASSETS[filename][0], stream=True, allow_redirects=True)
         response.raise_for_status()
 
         file_size = int(response.headers.get("Content-Length", 0))
